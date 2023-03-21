@@ -1,15 +1,12 @@
-
-> **注意：** 神经网络的训练权重请不要上传至主仓库， 请上传至 https://gitlab.com/tjiv/nn_weights ， 然后通过代码脚本管理下载。 正式比赛前会有专人负责从 权重仓库 下载同步，并留存U盘备用。
-
 > **注意：** Please execute `git config remote.origin.prune true` for your local clone !!!
 
 
 ## 介绍
 
-途灵Plus 采用 feature branch workflow。 
-- 首先， `master` 分支包含经过周密测试的最稳定代码，供比赛使用。 
+tiev-sim 采用 feature branch workflow。 
+- 首先， `master` 分支包含经过周密测试的最稳定代码。 
 - `develop` 分支基于 `master` 进行演化， 用于进行联合调试和联合测试。 
-- 在基于相对完整和稳定的 `develop` 分支上， 演化出**7个固定的功能模块**(包括 `common`, `slam`， `vision`, `lidar`, `prediction`, `planning` 和 `control`)， 由各组开发成员进行开发，在这些分支上，开发者只能通过 Merge Request 的方式而不能通过 Push 的方式提交更新，以避免错误提交带来的负面影响。 
+- 在基于相对完整和稳定的 `develop` 分支上， 演化出**7个固定的功能模块**(包括 `high_performance_server`，`distributed_server`， `benchmark`, `api`, `front_end`)， 由各组开发成员进行开发，在这些分支上，开发者只能通过 Pull Request 的方式而不能通过 Push 的方式提交更新，以避免错误提交带来的负面影响。 
 - 最终在功能模块的基础上，开发者们可以构建日常最常用的**特性分支（feature branch)**，并在这些分支上完成开发工作。 开发完成后，分支下游的改动逐层上传，上游集成各模块并处理各模块的冲突后，下游又拉取(pull)并迭代开发。
 整个过程是异步进行的，模块之间的耦合较轻，效率和稳定性平衡较好。 分支演化的一个简易的示例如下所示：
 
@@ -19,17 +16,19 @@ master
 │   ├── hotfix_issue_123
 │   └── ... 
 └── develop
-    ├── common
-    ├── control
-    ├── lidar
-    ├── prediction
-    ├── planning
-    │   └── planning_speed
-    ├── slam
-    └── vision
-        ├── vision_parking_slot
-        ├── vision_traffic_sign
-        └── ...
+    ├── high_performance_server
+    ├── distributed_server
+    ├── benchmark
+    ├── API
+    |   └── ROS
+    |   |   └── ROS 1.x
+    |   |   └── ROS 2.0
+    |   └── CyberRT
+    |   └── ...
+    ├── front_end
+    │   └── judge_client
+    |   └── observer_client
+    ├──...
 
 ```
 > **注意** 在已有的稳定版本`master`分支上发现了未预料的BUG，可从`hotfix`分支上创建新的`hotfix_issue_123`分支。
